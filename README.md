@@ -1,28 +1,34 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-  <img src="./assets/banner-light.svg" alt="plusposiible. Kotlin on the phone. Rust on the PC." width="100%">
-</picture>
+<img src="./assets/banner-v3.svg" alt="plusposiible. Professional audio and video software." width="100%">
 
-## Now building: [Yap Cam](https://github.com/plusposiible/Yap-Cam)
+<br>
 
-**Your Android phone, as a Windows webcam, over a USB cable.**
+<img src="./assets/oxide-studio-v3.svg" alt="Oxide Studio, a digital audio workstation. Concept artwork of multitrack waveforms." width="100%">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-dark.svg">
-  <img src="./assets/pipeline-light.svg" alt="Video goes from the Android phone, through USB, to the Rust app on Windows, then to a virtual webcam." width="100%">
-</picture>
+### Oxide Studio
 
-- **Uses the cable:** the phone app doesn't open a port on your WiFi network.
-- **Keeps up:** if the PC falls behind, old frames get dropped so the picture stays current.
-- **Recovers:** if the stream drops, the PC app tries again by itself.
+**A professional digital audio workstation, designed to compete with Pro Tools.**
 
-**[Get Yap Cam →](https://github.com/plusposiible/Yap-Cam#get-started)**
+Status: in development. Artwork shown is a concept, not the product interface.
 
-## Look inside
+<br>
 
-| Part | Built with | Code |
-| :-- | :-- | :-- |
-| Phone app | Kotlin, CameraX | [MainActivity.kt](https://github.com/plusposiible/Yap-Cam/blob/main/android-app/app/src/main/java/com/yapcam/app/MainActivity.kt) |
-| PC app | Rust | [main.rs](https://github.com/plusposiible/Yap-Cam/blob/main/rust-client/src/main.rs) |
-| Virtual webcam link | Rust, softcam | [softcam_ffi.rs](https://github.com/plusposiible/Yap-Cam/blob/main/rust-client/src/softcam_ffi.rs) |
-| Automatic builds | GitHub Actions | [workflows](https://github.com/plusposiible/Yap-Cam/tree/main/.github/workflows) |
+### [Yap Cam](https://github.com/plusposiible/Yap-Cam)
+
+A wired video pipeline that presents an Android camera as a Windows webcam.
+
+<a href="https://github.com/plusposiible/Yap-Cam"><img src="./assets/yap-cam-v3.svg" alt="Yap Cam signal flow: CameraX on Android, over USB, to a Rust client on Windows, to a DirectShow virtual camera." width="75%"></a>
+
+<details>
+<summary>Technical overview</summary>
+
+| Stage | Implementation |
+| :-- | :-- |
+| Capture | Kotlin, CameraX |
+| Transport | Length-prefixed JPEG frames over an ADB tunnel |
+| Processing | Rust decode, scaling and BGR24 conversion |
+| Output | DirectShow virtual camera via softcam |
+| Delivery | Automated Android and Windows builds with GitHub Actions |
+
+</details>
+
+[Installation](https://github.com/plusposiible/Yap-Cam#get-started) &nbsp;·&nbsp; [Android source](https://github.com/plusposiible/Yap-Cam/tree/main/android-app) &nbsp;·&nbsp; [Windows source](https://github.com/plusposiible/Yap-Cam/tree/main/rust-client)
